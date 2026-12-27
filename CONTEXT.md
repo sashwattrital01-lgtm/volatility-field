@@ -47,3 +47,7 @@ Rebuilt from the verified local archive with `uv run --locked python -m engine.b
 Verified with Python 3.11 (`uv sync --python 3.11`), `uv run --locked python ..\work\portfolio-integrity-1227\audit.py --core` (PASS; default output has 17 chart points and 17 evidence rows; date, maturity, model and field controls each change results), `uv run --locked pytest -q` (14 passed), `uv run --locked ruff check .` (PASS), and `uv run --locked ruff format --check .` (11 files already formatted).
 
 Known limitations: single ETF and 3-year EOD dataset; sparse parity-based forwards; European Black approximation with unit discounting and no explicit rates, dividends or early exercise; quote sizes/intraday timing omitted; missing/sparse quotes leave masked cells; interpolation is not arbitrage constrained; no prediction intervals; MLP underperforms persistence. Historical analysis only, not trading advice.
+
+## Service integration
+
+Verified 43ee97d with the FastAPI service on 27 December 2026. The 27 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
