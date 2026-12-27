@@ -1,0 +1,286 @@
+{
+  "source": {
+    "dataset": "https://www.kaggle.com/datasets/kylegraupe/spy-daily-eod-options-quotes-2020-2022",
+    "download": "https://api.kaggle.com/v1/datasets/download/kylegraupe/spy-daily-eod-options-quotes-2020-2022?datasetVersionNumber=1",
+    "sha256": "33a7dc2dfe9dd7bd0f52f155e39511b4cf4ed2c1f91e23e9e8f54c1d486a1e5a",
+    "license_as_listed": "CC0",
+    "rows": 3589079,
+    "distinct_dates": 758,
+    "off_calendar": [
+      "2022-01-17",
+      "2022-02-21",
+      "2022-04-15",
+      "2022-05-30",
+      "2022-06-20",
+      "2022-07-04",
+      "2022-09-05",
+      "2022-11-24",
+      "2022-12-26"
+    ],
+    "absent_sessions": [
+      "2020-06-18",
+      "2020-11-27",
+      "2020-12-24",
+      "2022-05-11",
+      "2022-06-17",
+      "2022-06-24",
+      "2022-12-16"
+    ],
+    "local_rows": 1296878,
+    "rows_without_forward": 1978,
+    "rejected_otm_quotes": 118850,
+    "rejected_expiries": 92,
+    "inversions": 1176050,
+    "out_of_bounds": 0,
+    "max_price_residual_per_forward": 8.03795641157734e-11
+  },
+  "eda": {
+    "first_session": "2020-01-02",
+    "last_session": "2022-12-30",
+    "scheduled_sessions": 756,
+    "with_grid": 749,
+    "covered_cells": 98313,
+    "grid_cells": 102816,
+    "by_tenor": [
+      {
+        "days": 7,
+        "coverage_pct": 86.1656,
+        "iv_pct_p05_p50_p95": [
+          10.80437,
+          22.76487,
+          41.04122
+        ]
+      },
+      {
+        "days": 14,
+        "coverage_pct": 94.6156,
+        "iv_pct_p05_p50_p95": [
+          10.47374,
+          21.11011,
+          37.8255
+        ]
+      },
+      {
+        "days": 21,
+        "coverage_pct": 97.4868,
+        "iv_pct_p05_p50_p95": [
+          10.33011,
+          20.67195,
+          35.99616
+        ]
+      },
+      {
+        "days": 30,
+        "coverage_pct": 98.7628,
+        "iv_pct_p05_p50_p95": [
+          10.31647,
+          20.60211,
+          34.87459
+        ]
+      },
+      {
+        "days": 45,
+        "coverage_pct": 98.7862,
+        "iv_pct_p05_p50_p95": [
+          10.68606,
+          20.8455,
+          34.22376
+        ]
+      },
+      {
+        "days": 60,
+        "coverage_pct": 97.479,
+        "iv_pct_p05_p50_p95": [
+          11.20453,
+          21.07468,
+          33.66571
+        ]
+      },
+      {
+        "days": 75,
+        "coverage_pct": 96.164,
+        "iv_pct_p05_p50_p95": [
+          11.65217,
+          21.27478,
+          33.29477
+        ]
+      },
+      {
+        "days": 90,
+        "coverage_pct": 95.5026,
+        "iv_pct_p05_p50_p95": [
+          12.07054,
+          21.45996,
+          32.92195
+        ]
+      }
+    ]
+  },
+  "training": {
+    "seed": 314159,
+    "epochs": 36,
+    "training_cells": 65119,
+    "train_pairs": 498,
+    "first_origin": "2020-01-02",
+    "last_label": "2021-12-31",
+    "first_test_origin": "2022-01-03",
+    "last_test_label": "2022-12-30",
+    "test_pairs": 242,
+    "loss_by_epoch": [
+      1.622656,
+      1.4347063,
+      1.3425813,
+      1.2750542,
+      1.2288098,
+      1.1913517,
+      1.1601983,
+      1.1330829,
+      1.1089799,
+      1.0878491,
+      1.0691181,
+      1.052311,
+      1.0373361,
+      1.024103,
+      1.012373,
+      1.0017758,
+      0.9919404,
+      0.9824892,
+      0.9730102,
+      0.9631997,
+      0.9531079,
+      0.9431751,
+      0.9338488,
+      0.9253085,
+      0.9175684,
+      0.9105987,
+      0.9043559,
+      0.8987449,
+      0.893613,
+      0.8888387,
+      0.8842692,
+      0.8799021,
+      0.8757581,
+      0.8717953,
+      0.8678887,
+      0.8638942
+    ]
+  },
+  "holdout": {
+    "count": 31363,
+    "coverage_pct": 95.2935,
+    "mlp": {
+      "mae": 1.400833,
+      "rmse": 1.952755
+    },
+    "persistence": {
+      "mae": 1.142362,
+      "rmse": 1.609767
+    },
+    "by_tenor": [
+      {
+        "days": 7,
+        "count": 3828,
+        "coverage_pct": 93.0481,
+        "mlp": {
+          "mae": 2.15307,
+          "rmse": 2.932741
+        },
+        "persistence": {
+          "mae": 1.860957,
+          "rmse": 2.506621
+        }
+      },
+      {
+        "days": 14,
+        "count": 4051,
+        "coverage_pct": 98.4686,
+        "mlp": {
+          "mae": 1.713384,
+          "rmse": 2.3058
+        },
+        "persistence": {
+          "mae": 1.454479,
+          "rmse": 1.965143
+        }
+      },
+      {
+        "days": 21,
+        "count": 4104,
+        "coverage_pct": 99.7569,
+        "mlp": {
+          "mae": 1.510458,
+          "rmse": 2.02845
+        },
+        "persistence": {
+          "mae": 1.244522,
+          "rmse": 1.695088
+        }
+      },
+      {
+        "days": 30,
+        "count": 4114,
+        "coverage_pct": 100.0,
+        "mlp": {
+          "mae": 1.387613,
+          "rmse": 1.863894
+        },
+        "persistence": {
+          "mae": 1.1678,
+          "rmse": 1.547978
+        }
+      },
+      {
+        "days": 45,
+        "count": 4063,
+        "coverage_pct": 98.7603,
+        "mlp": {
+          "mae": 1.222188,
+          "rmse": 1.653553
+        },
+        "persistence": {
+          "mae": 0.968277,
+          "rmse": 1.302179
+        }
+      },
+      {
+        "days": 60,
+        "count": 3893,
+        "coverage_pct": 94.6281,
+        "mlp": {
+          "mae": 1.134884,
+          "rmse": 1.532829
+        },
+        "persistence": {
+          "mae": 0.869427,
+          "rmse": 1.168824
+        }
+      },
+      {
+        "days": 75,
+        "count": 3723,
+        "coverage_pct": 90.4959,
+        "mlp": {
+          "mae": 1.041166,
+          "rmse": 1.402346
+        },
+        "persistence": {
+          "mae": 0.779367,
+          "rmse": 1.052011
+        }
+      },
+      {
+        "days": 90,
+        "count": 3587,
+        "coverage_pct": 87.1901,
+        "mlp": {
+          "mae": 0.9991,
+          "rmse": 1.33324
+        },
+        "persistence": {
+          "mae": 0.747098,
+          "rmse": 1.001539
+        }
+      }
+    ]
+  }
+}
