@@ -25,6 +25,7 @@ jobs:
       - run: npm run build
         working-directory: web
       - run: uv run --locked python -m pytest -q
+      - run: uv run --locked python verify_analysis.py
       - name: Check the built application
         run: |
           .venv/bin/uvicorn service:app --host 127.0.0.1 --port 8000 &
