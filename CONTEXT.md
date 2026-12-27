@@ -44,10 +44,14 @@ Implemented on `feat/analytics` from commit `8434148`.
 
 Rebuilt from the verified local archive with `uv run --locked python -m engine.build --offline`; also retrained from the bundled grid with `--from-grid`. Both reproduced the saved evidence. The archive has 3,589,079 rows, 758 dates (9 off-calendar, 7 absent scheduled sessions), 1,176,050 valid IV inversions, 98,313 covered grid cells out of 102,816, and maximum Black price residual `8.03795641157734e-11` per forward. The model trains on 65,119 changes from 498 pairs and evaluates on 242 2022 origins: 31,363 paired cells (95.2935% coverage). Holdout MAE is 1.400833 volatility points for MLP versus 1.142362 for persistence; RMSE is 1.952755 versus 1.609767. Persistence has lower MAE at every tenor.
 
-Verified with Python 3.11 (`uv sync --python 3.11`), `uv run --locked python ..\work\portfolio-integrity-1227\audit.py --core` (PASS; default output has 17 chart points and 17 evidence rows; date, maturity, model and field controls each change results), `uv run --locked pytest -q` (14 passed), `uv run --locked ruff check .` (PASS), and `uv run --locked ruff format --check .` (11 files already formatted).
+Verified with Python 3.11 (`uv sync --python 3.11`), `uv run --locked python verify_analysis.py --core` (PASS; default output has 17 chart points and 17 evidence rows; date, maturity, model and field controls each change results), `uv run --locked pytest -q` (14 passed), `uv run --locked ruff check .` (PASS), and `uv run --locked ruff format --check .` (11 files already formatted).
 
 Known limitations: single ETF and 3-year EOD dataset; sparse parity-based forwards; European Black approximation with unit discounting and no explicit rates, dividends or early exercise; quote sizes/intraday timing omitted; missing/sparse quotes leave masked cells; interpolation is not arbitrage constrained; no prediction intervals; MLP underperforms persistence. Historical analysis only, not trading advice.
 
 ## Service integration
 
 Verified 43ee97d with the FastAPI service on 27 December 2026. The 27 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
+
+## Web release
+
+The React and TypeScript application lives in `web/src`. `Experience.tsx` implements the volatility surface view. The dashboard reuses the service parameters in the URL and both downloads. The default response, alternative settings, phone widths, retry behavior and evidence table are exercised in `web/tests`. The release check passed 27 Python tests and 5 browser tests, including all 4 catalog controls. The original brief above records design intent. See [methods](docs/methods.md) for the implemented assumptions.
